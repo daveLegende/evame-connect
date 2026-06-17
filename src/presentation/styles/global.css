@@ -1,0 +1,411 @@
+/* src/presentation/styles/global.css */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 🔴 Couleurs EVAME - Rouge */
+  --brand: #CC2B2B;
+  --brand-mid: #A01F1F;
+  --brand-light: #FEF0EF;
+  --brand-faint: #FFF5F5;
+  
+  --accent: #F5C800;
+  --surface: #FFFFFF;
+  --surface-2: #F7F8FA;
+  --surface-3: #EFF0F3;
+  --border: #E8EAED;
+  --text-1: #111318;
+  --text-2: #4B5260;
+  --text-3: #8C919E;
+  --danger: #CC2B2B;
+  --danger-bg: #FEF0EF;
+  --warning: #E37400;
+  --warning-bg: #FFF8E6;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.10), 0 2px 8px rgba(0,0,0,.05);
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --transition: 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-1);
+  font-size: 13px;
+  background: var(--surface-2);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.al-root {
+display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--surface-2);
+    font-family: var(--font);
+    color: var(--text-1);
+    font-size: 13px;
+}
+
+/* ── SIDEBAR ── */
+.al-brand {
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.al-brand__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+    background: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.al-brand__mark img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.al-brand__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-1);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.al-brand__badge {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    background: var(--brand-light);
+    color: var(--brand);
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.al-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 8px;
+    scrollbar-width: none;
+}
+
+.al-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.al-nav__group {
+    margin-bottom: 4px;
+}
+
+.al-nav__label {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 8px 8px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    display: block;
+}
+
+.al-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+
+.al-nav__item:hover {
+    background: var(--surface-2);
+    color: var(--text-1);
+}
+
+.al-nav__item.active {
+    background: var(--brand-light);
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.al-nav__item.active svg {
+    color: var(--brand);
+}
+
+.al-nav__item--center {
+    justify-content: center;
+}
+
+.al-nav__pip {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.al-sidebar__footer {
+    flex-shrink: 0;
+    padding: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.al-footer-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: background var(--transition), color var(--transition);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.al-footer-btn:hover {
+    background: var(--surface-2);
+    color: var(--text-1);
+}
+
+.al-footer-btn.danger:hover {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.al-footer-btn--center {
+    justify-content: center;
+}
+
+/* ── HEADER ── */
+.al-header {
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 30;
+    transition: left var(--transition);
+}
+
+.al-header__title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-1);
+}
+
+.al-header__date {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 1px;
+}
+
+.al-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* User button */
+.al-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px 5px 5px;
+    border-radius: var(--radius-md);
+    background: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.al-user-btn:hover {
+    background: var(--surface-2);
+}
+
+.al-user-btn.expiring {
+    border-color: var(--accent);
+    background: var(--warning-bg);
+}
+
+.al-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    font-size: 10.5px;
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.al-user-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-1);
+    line-height: 1.3;
+}
+
+.al-user-role {
+    font-size: 10.5px;
+    color: var(--text-3);
+}
+
+/* Dropdown */
+.al-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 4px;
+    z-index: 50;
+}
+
+.al-dropdown__header {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+}
+
+.al-dropdown__label {
+    font-size: 10px;
+    color: var(--text-3);
+    margin-bottom: 3px;
+}
+
+.al-dropdown__uname {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-1);
+}
+
+.al-dropdown__email {
+    font-size: 11px;
+    color: var(--text-2);
+    margin-top: 1px;
+}
+
+.al-dropdown__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.al-dropdown__item:hover {
+    background: var(--surface-2);
+    color: var(--text-1);
+}
+
+.al-dropdown__item.danger:hover {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.al-dropdown__sep {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+}
+
+/* Token warning */
+.al-token-warning {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--warning-bg);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 7px 12px;
+    font-size: 11.5px;
+    color: var(--warning);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
