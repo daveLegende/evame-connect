@@ -1,3 +1,4 @@
+import { Role } from '@/core/constants/roles';
 import { User } from '@/domain/models/User';
 
 export const MOCK_USERS: (User & { password: string })[] = [
@@ -7,7 +8,7 @@ export const MOCK_USERS: (User & { password: string })[] = [
     prenom: 'Kofi',
     email: 'commercial@evame.tg',
     password: 'evame123',
-    role: 'commercial',
+    role: Role.COMMERCIAL,
     token: 'mock-token-commercial',
   },
   {
@@ -16,7 +17,7 @@ export const MOCK_USERS: (User & { password: string })[] = [
     prenom: 'Ama',
     email: 'sav@evame.tg',
     password: 'evame123',
-    role: 'sav',
+    role: Role.SAV,
     token: 'mock-token-sav',
   },
   {
@@ -25,16 +26,16 @@ export const MOCK_USERS: (User & { password: string })[] = [
     prenom: 'Eric',
     email: 'manager@evame.tg',
     password: 'evame123',
-    role: 'manager',
+    role: Role.MANAGER,
     token: 'mock-token-manager',
   },
   {
     id: '4',
     nom: 'EVAME',
-    prenom: 'Direction',
+    prenom: "Haojue",
     email: 'direction@evame.tg',
     password: 'evame123',
-    role: 'direction',
+    role: Role.DIRECTION,
     token: 'mock-token-direction',
   },
 ];

@@ -1,9 +1,11 @@
-import { VenteRepositoryImpl } from "@/data/repositories/VenteRepositoryImpl";
-import { Vente } from "@/domain/models/Vente";
-import { create } from "zustand";
-
-
-const venteRepo = new VenteRepositoryImpl();
+// src/presentation/stores/venteStore.ts
+import { create } from 'zustand';
+import { Vente } from '@/domain/models/Vente';
+import { FilterVentesByRoleUseCase } from '@/domain/usecases/vente/FilterVentesByRoleUseCase';
+import { container } from '@/infrastructure/di/container';
+import { GetVentesUseCase } from '@/domain/usecases/vente/GetAllVenteUseCase';
+import { GetCommercialVentesUseCase } from '@/domain/usecases/vente/GetCommercialVenteUseCase';
+import { SearchVentesUseCase } from '@/domain/usecases/vente/SearchVenteUsecase';
 
 interface VenteState {
   ventes: Vente[];
@@ -12,32 +14,53 @@ interface VenteState {
   error: string | null;
   searchQuery: string;
   fetchVentes: () => Promise<void>;
+  fetchCommercialVentes: (commercialId: string) => Promise<void>;
   search: (query: string) => void;
+  filterByRole: (role: string, userId: string) => void;
 }
 
-export const useVenteStore = create<VenteState>((set, get) => ({
-  ventes: [],
-  filtered: [],
-  isLoading: false,
-  error: null,
-  searchQuery: '',
+export const createVenteStore = (
+  getVentesUseCase: GetVentesUseCase = container.getVentesUseCase,
+  getCommercialVentesUseCase: GetCommercialVentesUseCase = container.getCommercialVentesUseCase,
+  searchVentesUseCase: SearchVentesUseCase = container.searchVentesUseCase,
+  filterVentesByRoleUseCase: FilterVentesByRoleUseCase = container.filterVentesByRoleUseCase
+) =>
+  create<VenteState>((set, get) => ({
+    ventes: [],
+    filtered: [],
+    isLoading: false,
+    error: null,
+    searchQuery: '',
 
-  fetchVentes: async () => {
-    set({ isLoading: true, error: null });
-    try {
-      const ventes = await venteRepo.getAll();
-      set({ ventes, filtered: ventes, isLoading: false });
-    } catch (e: any) {
-      set({ error: e.message, isLoading: false });
-    }
-  },
+    fetchVentes: async () => {
+      set({ isLoading: true, error: null });
+      try {
+        const ventes = await getVentesUseCase.execute();
+        set({ ventes, filtered: ventes, isLoading: false });
+      } catch (e: any) {
+        set({ error: 'Erreur lors du chargement des ventes', isLoading: false });
+      }
+    },
 
-  search: (query) => {
-    const { ventes } = get();
-    const q = query.toLowerCase();
-    const filtered = q
-      ? ventes.filter((m) => m.clientNom?.toLowerCase().includes(q) || m.commercialNom?.toLowerCase().includes(q) || m.statut?.toLowerCase().includes(q))
-      : ventes;
-    set({ filtered, searchQuery: query });
-  },
-}));
+    fetchCommercialVentes: async (commercialId) => {
+      set({ isLoading: true, error: null });
+      try {
+        const ventes = await getCommercialVentesUseCase.execute(commercialId);
+        set({ ventes, filtered: ventes, isLoading: false });
+      } catch (e: any) {
+        set({ error: 'Erreur lors du chargement des ventes du commercial', isLoading: false });
+      }
+    },
+
+    search: (query) => {
+      const filtered = searchVentesUseCase.execute(get().ventes, query);
+      set({ filtered, searchQuery: query.trim().toLowerCase() });
+    },
+
+    filterByRole: (role, userId) => {
+      const filtered = filterVentesByRoleUseCase.execute(get().ventes, role, userId);
+      set({ filtered });
+    },
+  }));
+
+export const useVenteStore = createVenteStore();

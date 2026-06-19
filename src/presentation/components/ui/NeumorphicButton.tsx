@@ -27,7 +27,7 @@ export const NeumorphicButton = ({
       style={{
         width: '100%',
         height: '44px',
-        borderRadius: '15px',
+        borderRadius: '50px',
         border: 'none',
         background: isPrimary ? (disabled || isLoading ? '#e08080' : '#CC2B2B') : 'transparent',
         color: isPrimary ? '#fff' : '#999',

@@ -1,8 +1,9 @@
+// src/presentation/stores/motoStore.ts
 import { create } from 'zustand';
 import { Moto } from '@/domain/models/Moto';
-import { MotoRepositoryImpl } from '@/data/repositories/MotoRepositoryImpl';
-
-const motoRepo = new MotoRepositoryImpl();
+import { GetMotosUseCase } from '@/domain/usecases/moto/GetMotosUseCase';
+import { SearchMotosUseCase } from '@/domain/usecases/moto/SearchMotoUseCase';
+import { container } from '@/infrastructure/di/container';
 
 interface MotoState {
   motos: Moto[];
@@ -11,32 +12,40 @@ interface MotoState {
   error: string | null;
   searchQuery: string;
   fetchMotos: () => Promise<void>;
-  search: (query: string) => void;
+  search: (query: string) => Promise<void>;
 }
 
-export const useMotoStore = create<MotoState>((set, get) => ({
-  motos: [],
-  filtered: [],
-  isLoading: false,
-  error: null,
-  searchQuery: '',
 
-  fetchMotos: async () => {
-    set({ isLoading: true, error: null });
-    try {
-      const motos = await motoRepo.getAll();
-      set({ motos, filtered: motos, isLoading: false });
-    } catch (e: any) {
-      set({ error: e.message, isLoading: false });
-    }
-  },
+export const createMotoStore = (
+  getMotosUseCase: GetMotosUseCase = container.getMotosUseCase,
+  searchMotosUseCase: SearchMotosUseCase = container.searchMotosUseCase
+) =>
+  create<MotoState>((set, get) => ({
+    motos: [],
+    filtered: [],
+    isLoading: false,
+    error: null,
+    searchQuery: '',
 
-  search: (query) => {
-    const { motos } = get();
-    const q = query.toLowerCase();
-    const filtered = q
-      ? motos.filter((m) => m.modele.toLowerCase().includes(q) || m.couleur.toLowerCase().includes(q))
-      : motos;
-    set({ filtered, searchQuery: query });
-  },
-}));
+    fetchMotos: async () => {
+      set({ isLoading: true, error: null });
+      try {
+        const motos = await getMotosUseCase.execute();
+        set({ motos, filtered: motos, isLoading: false });
+      } catch (e: any) {
+        set({ error: e.message ?? 'Erreur de chargement', isLoading: false });
+      }
+    },
+
+    search: async (query: string) => {
+      set({ searchQuery: query });
+      try {
+        const filtered = await searchMotosUseCase.execute(query);
+        set({ filtered });
+      } catch (e: any) {
+        set({ error: e.message ?? 'Erreur de recherche' });
+      }
+    },
+  }));
+
+export const useMotoStore = createMotoStore();

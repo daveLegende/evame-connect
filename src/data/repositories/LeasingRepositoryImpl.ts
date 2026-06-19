@@ -10,6 +10,11 @@ export class LeasingRepositoryImpl implements ILeasingRepository {
     return store;
   }
 
+  async getCommercialContrats(id: string): Promise<LeasingContrat[]> {
+    await new Promise((r) => setTimeout(r, 500));
+    return store.filter((c) => c.commercial?.id === id);
+  }
+
   async getById(id: string): Promise<LeasingContrat> {
     const c = store.find((l) => l.id === id);
     if (!c) throw new Error('Contrat introuvable');

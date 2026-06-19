@@ -1,48 +1,59 @@
+// src/presentation/stores/leasingStore.ts
 import { create } from 'zustand';
 import { LeasingContrat } from '@/domain/models/LeasingContrat';
-import { LeasingRepositoryImpl } from '@/data/repositories/LeasingRepositoryImpl';
-
-const leasingRepo = new LeasingRepositoryImpl();
+import { GetCommercialContratsUseCase } from '@/domain/usecases/leasing/GetCommercialContratsUseCase';
+import { CreateContratUseCase } from '@/domain/usecases/leasing/CreateContratUseCase';
+import { container } from '@/infrastructure/di/container';
+import { GetLeasingContratsUseCase } from '@/domain/usecases/leasing/GetLeasingContratsUseCase';
+import { GetLeasingStatsUseCase } from '@/domain/usecases/leasing/GetLeasingStatsUseCase';
 
 interface LeasingState {
   contrats: LeasingContrat[];
   isLoading: boolean;
   error: string | null;
   fetchContrats: () => Promise<void>;
+  fetchCommercialContrats: (commercialId: string) => Promise<void>;
   createContrat: (contrat: Omit<LeasingContrat, 'id'>) => Promise<void>;
   getStats: () => { actifs: number; enRetard: number; totalEncaisse: number };
 }
 
-export const useLeasingStore = create<LeasingState>((set, get) => ({
-  contrats: [],
-  isLoading: false,
-  error: null,
+export const createLeasingStore = (
+  getContratsUseCase: GetLeasingContratsUseCase = container.getContratsUseCase,
+  getCommercialContratsUseCase: GetCommercialContratsUseCase = container.getCommercialContratsUseCase,
+  createContratUseCase: CreateContratUseCase = container.createContratUseCase,
+  getLeasingStatsUseCase: GetLeasingStatsUseCase = container.getLeasingStatsUseCase
+) =>
+  create<LeasingState>((set, get) => ({
+    contrats: [],
+    isLoading: false,
+    error: null,
 
-  fetchContrats: async () => {
-    set({ isLoading: true, error: null });
-    try {
-      const contrats = await leasingRepo.getAll();
-      set({ contrats, isLoading: false });
-    } catch (e: any) {
-      set({ error: e.message, isLoading: false });
-    }
-  },
+    fetchContrats: async () => {
+      set({ isLoading: true, error: null });
+      try {
+        const contrats = await getContratsUseCase.execute();
+        set({ contrats, isLoading: false });
+      } catch (e: any) {
+        set({ error: e.message ?? 'Erreur de chargement', isLoading: false });
+      }
+    },
 
-  createContrat: async (contrat) => {
-    const created = await leasingRepo.create(contrat);
-    set((s) => ({ contrats: [...s.contrats, created] }));
-  },
+    fetchCommercialContrats: async (commercialId) => {
+      set({ isLoading: true, error: null });
+      try {
+        const contrats = await getCommercialContratsUseCase.execute(commercialId);
+        set({ contrats, isLoading: false });
+      } catch (e: any) {
+        set({ error: e.message ?? 'Erreur de chargement', isLoading: false });
+      }
+    },
 
-  getStats: () => {
-    const { contrats } = get();
-    const actifs = contrats.filter((c) => c.montantPaye < c.montantTotal).length;
-    const enRetard = contrats.filter((c) => {
-      if (!c.dernierPaiement) return true;
-      const last = new Date(c.dernierPaiement);
-      const diff = (Date.now() - last.getTime()) / (1000 * 60 * 60 * 24);
-      return c.frequence === 'journalier' ? diff > 2 : c.frequence === 'hebdomadaire' ? diff > 9 : diff > 35;
-    }).length;
-    const totalEncaisse = contrats.reduce((s, c) => s + c.montantPaye, 0);
-    return { actifs, enRetard, totalEncaisse };
-  },
-}));
+    createContrat: async (contrat) => {
+      const created = await createContratUseCase.execute(contrat);
+      set((s) => ({ contrats: [...s.contrats, created] }));
+    },
+
+    getStats: () => getLeasingStatsUseCase.execute(get().contrats),
+  }));
+
+export const useLeasingStore = createLeasingStore();

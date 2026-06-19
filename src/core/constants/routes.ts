@@ -38,12 +38,18 @@ export const ROUTES = {
   SAV_INTERVENTION: '/sav/:id',
   SAV_CREATE: '/sav/nouvelle',
   SAV_EDIT: '/sav/:id/modifier',
+
+  // COMMERCIAUX
+  COMMERCIAUX: '/commerciaux',
+
+  // TECHNICIENS
+  TECHNICIENS: '/techniciens',
   
   // Profile
   PROFILE: '/profile',
   
   // Settings
-  SETTINGS: '/parametres',
+  SETTINGS: '/settings',
   
   // 404
   NOT_FOUND: '/404',

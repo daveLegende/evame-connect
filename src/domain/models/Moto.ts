@@ -1,3 +1,4 @@
+
 export interface Moto {
   id: string;
   modele: string;
@@ -13,3 +14,5 @@ export interface Moto {
   cylindree?: number;
   dateAjout?: string;
 }
+
+

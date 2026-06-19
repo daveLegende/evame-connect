@@ -2,6 +2,7 @@
 
 // Dashboard
 export { DashboardPage } from './dashboard/DashboardPage';
+
 export { StatistiquesPage } from './statistiques/StatistiquePage';
 
 // Clients
@@ -11,17 +12,28 @@ export { ClientsPage, ClientDetailPage, ClientCreatePage } from './clients/Clien
 export { MotosPage, MotoDetailPage, MotoCreatePage } from './motos/MotoPage';
 
 // Ventes
-export { VentesPage, VenteDetailPage, VenteCreatePage } from './ventes/VentePage';
+export { VentesPage, VenteDetailPage, } from './ventes/VentePage';
+
+export { VenteCreatePage } from './ventes/CreateVente';
 
 // Leasing
-export { LeasingListPage, LeasingDetailPage, LeasingCreatePage } from './leasing/LeasingListPage';
+export { LeasingPage } from './leasing/LeasingListPage';
+export { LeasingCreatePage } from './leasing/LeasingCreatePage';
+export { LeasingDetailPage } from './leasing/LeasingDetailPage';
 
 // Reporting
 export { ReportingPage } from './reporting/Reporting';
 
 // SAV
-export { InterventionsPage, InterventionDetailPage, InterventionCreatePage } from './sav/InterventionsPage';
+export { InterventionsPage, InterventionDetailPage } from './sav/InterventionsPage';
 
+// TECHNICIENS
+export { TechnicienPage } from './technicien/TechniciensPage';
+
+// COMMERCIAUX
+export { CommerciauxPage } from './commerciaux/CommerciauxPage';
+
+export { InterventionCreatePage } from './sav/CreateIntervention';
 // Profile & Settings
 export { ProfilePage } from './profiles/Profiles';
 export { SettingsPage } from './settings/Settings';

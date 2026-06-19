@@ -409,3 +409,69 @@ display: flex;
 .spin {
     animation: spin 1s linear infinite;
 }
+
+/* src/presentation/styles/global.css */
+
+/* Breakpoints */
+:root {
+  --breakpoint-mobile: 768px;
+  --breakpoint-tablet: 1024px;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .al-root {
+    padding: 8px;
+  }
+  
+  .al-header {
+    border-radius: 8px !important;
+  }
+  
+  .al-brand img {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .al-header {
+    padding: 0 8px !important;
+    height: 56px !important;
+  }
+  
+  .al-brand {
+    padding: 8px 12px !important;
+    height: 64px !important;
+  }
+  
+  .al-nav__item {
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    min-height: 44px !important;
+  }
+  
+  .al-sidebar__footer button {
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Touch-friendly targets */
+@media (hover: none) {
+  .al-nav__item,
+  .al-footer-btn,
+  .al-user-btn,
+  .al-dropdown__item {
+    min-height: 44px;
+  }
+}
+
+/* Safe area support for notched phones */
+@supports (padding: max(0px)) {
+  .al-root {
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+}

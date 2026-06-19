@@ -75,7 +75,7 @@ export default function App() {
 
           {/* ── Leasing ── */}
           <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER, Role.COMMERCIAL, Role.DIRECTION]} />}>
-            <Route path={ROUTES.LEASING}        element={<Pages.LeasingListPage />} />
+            <Route path={ROUTES.LEASING}        element={<Pages.LeasingPage />} />
             <Route path={ROUTES.LEASING_DETAIL} element={<Pages.LeasingDetailPage />} />
           </Route>
           <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER]} />}>
@@ -89,6 +89,16 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER, Role.SAV]} />}>
             <Route path={ROUTES.SAV_CREATE} element={<Pages.InterventionCreatePage />} />
+          </Route>
+
+          {/* ── TECHNICIEN ── */}
+          <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER, Role.DIRECTION]} />}>
+            <Route path={ROUTES.TECHNICIENS} element={<Pages.TechnicienPage />} />
+          </Route>
+
+          {/* ── COMMERCIAUX ── */}
+          <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER, Role.DIRECTION]} />}>
+            <Route path={ROUTES.COMMERCIAUX} element={<Pages.CommerciauxPage />} />
           </Route>
         </Route>
 

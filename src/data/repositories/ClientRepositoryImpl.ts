@@ -9,6 +9,11 @@ export class ClientRepositoryImpl implements IClientRepository {
     return MOCK_CLIENTS;
   }
 
+  async getCommercialClient(id: string): Promise<Client[]> {
+    await new Promise((r) => setTimeout(r, 500));
+    return MOCK_CLIENTS.filter((c) => c.commercial?.id === id);
+  }
+
   async getById(id: string): Promise<Client> {
     const client = MOCK_CLIENTS.find((c) => c.id === id);
     if (!client) throw new Error('Client introuvable');

@@ -1,5 +1,3 @@
-// src/core/constants/roles.ts
-
 export enum Role {
   MANAGER = 'manager',
   COMMERCIAL = 'commercial',

@@ -151,7 +151,7 @@ const getTopCommerciaux = (): TopCommercial[] => {
   MOCK_VENTES
     .filter(v => v.statut === 'payee' || v.statut === 'en_leasing')
     .forEach(v => {
-      const key = v.commercialId;
+      const key = v.commercial?.id;
       if (!commercialStats.has(key)) {
         commercialStats.set(key, { ventes: 0, ca: 0 });
       }
@@ -163,16 +163,16 @@ const getTopCommerciaux = (): TopCommercial[] => {
   return Array.from(commercialStats.entries())
     .map(([id, data]) => ({
       id,
-      nom: (v: { commercialNom: any; }) => v.commercialNom, // Utilisé pour récupérer le nom
+      nom: (v: { commercial: { nom: string } }) => v.commercial?.nom, // Utilisé pour récupérer le nom
       ventes: data.ventes,
       ca: data.ca
     }))
     .map(item => {
       // Trouver le vrai nom du commercial
-      const vente = MOCK_VENTES.find(v => v.commercialId === item.id);
+      const vente = MOCK_VENTES.find(v => v.commercial?.id === item.id);
       return {
         ...item,
-        nom: vente?.commercialNom || 'Commercial inconnu'
+        nom: vente?.commercial?.nom || 'Commercial inconnu'
       };
     })
     .sort((a, b) => b.ventes - a.ventes)
