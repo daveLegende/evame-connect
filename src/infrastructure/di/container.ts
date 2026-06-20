@@ -36,6 +36,8 @@ import { TechnicienRepositoryImpl } from '@/data/repositories/TechnicienReposito
 import { CommerciauxRepositoryImpl } from '@/data/repositories/CommerciauxRepositoryImpl';
 import { GetCommerciauxsUseCase } from '@/domain/usecases/commerciaux/GetCommerciauxUseCase';
 import { GetTechniciensUseCase } from '@/domain/usecases/technicien/GetTechniciensUseCase';
+import { CreateClientUseCase } from '@/domain/usecases/client/CreateClientUsecase';
+import { CreateInterventionUseCase } from '@/domain/usecases/sav/CreateInterventionUseCase';
 
 class Container {
   // ── Repositories (instanciés une seule fois) ──
@@ -62,11 +64,13 @@ class Container {
     getClientsUseCase = new GetAllClientUseCase(this.clientRepository);
     getCommercialClientsUseCase = new GetCommercialClientsUseCase(this.clientRepository);
     searchClientsUseCase = new SearchClientsUseCase();
+    createClientUseCase = new CreateClientUseCase(this.clientRepository);
 
     // ── Intervention ──
     getInterventionsUseCase = new GetInterventionsUseCase(this.interventionRepository);
     getTechnicienInterventionsUseCase = new GetTechnicienInterventionsUseCase(this.interventionRepository);
     searchInterventionsUseCase = new SearchInterventionsUseCase();
+    createInterventionUseCase = new CreateInterventionUseCase(this.interventionRepository);
 
     // ── Leasing ──
     getContratsUseCase = new GetLeasingContratsUseCase(this.leasingRepository);

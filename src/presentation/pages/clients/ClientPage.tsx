@@ -13,6 +13,8 @@ import { StatsCards, ClientFilters, ClientTable } from "@/presentation/component
 import { Pagination } from "@/presentation/components/Pagination";
 import { ClientDetailModal } from "@/presentation/components/clients/ClientDetailModal";
 import { Client } from "@/domain/models/Client";
+import { ROUTES } from "@/core/constants/routes";
+import { useNavigate } from "react-router-dom";
 
 // Types
 interface Filters {
@@ -24,6 +26,7 @@ interface Filters {
 export function ClientsPage() {
   const { clients, filtered, isLoading, error, searchQuery, fetchClients, fetchCommercialClients, search } = useClientStore();
   const { user } = useAuthStore();
+  const navigate = useNavigate();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -59,7 +62,9 @@ export function ClientsPage() {
         onRefresh={fetchClients}
         isLoading={isLoading}
         actions={
-          <button style={{
+          <button 
+          onClick={() => navigate(ROUTES.CLIENT_CREATE)}
+          style={{
             background: "var(--brand)",
             color: "white",
             border: "none",
@@ -137,12 +142,6 @@ export default ClientsPage;
 
 
 export const ClientDetailPage = (() => {
-  return (
-    <div></div>
-  );
-})
-
-export const ClientCreatePage = (() => {
   return (
     <div></div>
   );

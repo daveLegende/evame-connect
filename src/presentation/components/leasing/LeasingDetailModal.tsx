@@ -62,7 +62,7 @@ export const LeasingDetailModal = ({ contrat, onClose }: LeasingDetailModalProps
             <StatusBadge status={contrat.statut} />
           </div>
           <p style={{ fontSize: 13, color: "var(--text-3)", margin: "4px 0 0" }}>
-            ID: {contrat.id} · {formatDate(contrat.dateDebut)}
+            {formatDate(contrat.dateDebut)}
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export const LeasingDetailModal = ({ contrat, onClose }: LeasingDetailModalProps
                 <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-1)", margin: 0 }}>{contrat.clientNom}</p>
                 <p style={{ fontSize: 12, color: "var(--text-3)", margin: 0 }}><Phone size={12} style={{ marginRight: 4 }} />{contrat.clientTel}</p>
               </div>
-              <div style={{ fontSize: 12, color: "var(--text-3)" }}>ID: {contrat.clientId}</div>
+
             </div>
           </div>
 

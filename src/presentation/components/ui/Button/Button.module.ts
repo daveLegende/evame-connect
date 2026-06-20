@@ -1,3 +1,4 @@
+export const styles = `
 .btn {
   display: inline-flex;
   align-items: center;
@@ -79,4 +80,4 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
-}
+}`

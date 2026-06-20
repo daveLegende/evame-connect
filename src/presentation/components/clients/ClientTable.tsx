@@ -47,9 +47,6 @@ export const ClientTable = ({ clients, onView }: ClientTableProps) => {
                   <div style={{ fontWeight: 600, color: "var(--text-1)" }}>
                     {client.nom} {client.prenom}
                   </div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 2 }}>
-                    ID: {client.id.slice(0, 8)}
-                  </div>
                 </div>
               </td>
               <td style={{ padding: "12px 16px" }}>

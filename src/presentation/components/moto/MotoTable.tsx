@@ -81,7 +81,7 @@ export const MotoTable = ({ motos, onView, formatPrice }: MotoTableProps) => {
                 <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "var(--text-1)" }}>
                     <Gauge size={13} color="var(--text-3)" />
-                    {moto.cylindree || "N/A"} cc
+                    {moto.categorie || "N/A"} cc
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "var(--text-1)" }}>
                     <Tag size={13} color="var(--text-3)" />

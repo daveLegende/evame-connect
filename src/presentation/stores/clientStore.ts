@@ -5,6 +5,7 @@ import { container } from '@/infrastructure/di/container';
 import { GetCommercialClientsUseCase } from '@/domain/usecases/client/GetCommercialClientUsecase';
 import { SearchClientsUseCase } from '@/domain/usecases/client/SearchClintUsecase';
 import { GetAllClientUseCase } from '@/domain/usecases/client/GetAllClientUseCase';
+import { CreateClientUseCase } from '@/domain/usecases/client/CreateClientUsecase';
 
 interface ClientState {
   clients: Client[];
@@ -15,12 +16,14 @@ interface ClientState {
   fetchClients: () => Promise<void>;
   fetchCommercialClients: (id: string) => Promise<void>;
   search: (query: string) => void;
+  createClient: (client: Client) => Promise<void>;
 }
 
 export const createClientStore = (
   getClientsUseCase: GetAllClientUseCase = container.getClientsUseCase,
   getCommercialClientsUseCase: GetCommercialClientsUseCase = container.getCommercialClientsUseCase,
-  searchClientsUseCase: SearchClientsUseCase = container.searchClientsUseCase
+  searchClientsUseCase: SearchClientsUseCase = container.searchClientsUseCase,
+  createClientUseCase: CreateClientUseCase = container.createClientUseCase
 ) =>
   create<ClientState>((set, get) => ({
     clients: [],
@@ -53,6 +56,19 @@ export const createClientStore = (
       const filtered = searchClientsUseCase.execute(get().clients, query);
       set({ filtered, searchQuery: query });
     },
+
+    createClient: async (client: Client) => {
+      const { clients, search } = get();
+      set({ isLoading: true, error: null });
+      try {
+        const newClient = await createClientUseCase.execute(client);
+        const updatedClients = [...clients, newClient];
+        set({ clients: updatedClients, filtered: updatedClients, isLoading: false });
+        search(get().searchQuery);
+      } catch (e: any) {
+        set({ error: e.message ?? 'Erreur de création', isLoading: false });
+      }
+    }
   }));
 
 export const useClientStore = createClientStore();

@@ -3,6 +3,8 @@ import { Vente } from "@/domain/models/Vente";
 import { formatPrice, formatDate } from "@/core/helpers/VenteHelpers";
 import { User, Bike, Phone, Calendar, Eye, Edit, Trash2 } from "lucide-react";
 import { ModeAchatBadge, ModePaiementBadge, StatusBadge } from "./VenteBadges";
+import { useAuthStore } from "@/presentation/stores/authStore";
+import { Role } from "@/core/constants/roles";
 
 interface VenteTableProps {
   ventes: Vente[];
@@ -10,6 +12,9 @@ interface VenteTableProps {
 }
 
 export const VenteTable = ({ ventes, onView }: VenteTableProps) => {
+  const { user } = useAuthStore();
+  const isCommercial = user?.role === Role.COMMERCIAL;
+
   if (ventes.length === 0) {
     return (
       <div style={{ padding: "48px 16px", textAlign: "center", color: "var(--text-3)" }}>
@@ -24,12 +29,21 @@ export const VenteTable = ({ ventes, onView }: VenteTableProps) => {
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
         <thead>
           <tr style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)" }}>
-            <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase", minWidth: 140 }}>Client / Moto</th>
-            <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Vente</th>
+            {isCommercial ? (
+              <>
+                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Client</th>
+                <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Moto</th>
+              </>
+            ) : (
+              <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase", minWidth: 140 }}>Client / Moto</th>
+            )}
+            <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Date</th>
             <th style={{ padding: "12px 16px", textAlign: "right", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Montant</th>
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Mode achat</th>
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Paiement</th>
-            <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Commercial</th>
+            {!isCommercial && (
+              <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Commercial</th>
+            )}
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Statut</th>
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Actions</th>
           </tr>
@@ -39,25 +53,51 @@ export const VenteTable = ({ ventes, onView }: VenteTableProps) => {
             <tr key={vente.id} style={{ borderBottom: index < ventes.length - 1 ? "1px solid var(--border)" : "none", transition: "background 0.15s" }}
               onMouseEnter={(e) => e.currentTarget.style.background = "var(--bg)"}
               onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}>
+              {isCommercial ? (
+                <>
+                  <td style={{ padding: "12px 16px" }}>
+                    <div>
+                      <div style={{ fontWeight: 600, color: "var(--text-1)", display: "flex", alignItems: "center", gap: 6 }}>
+                        <User size={14} color="var(--text-3)" /> {vente.clientNom}
+                      </div>
+                      <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
+                        <Phone size={11} color="var(--text-3)" /> {vente.clientTel}
+                      </div>
+                    </div>
+                  </td>
+                  <td style={{ padding: "12px 16px" }}>
+                    <div>
+                      <div style={{ fontWeight: 600, color: "var(--text-1)", display: "flex", alignItems: "center", gap: 6 }}>
+                        <Bike size={14} color="var(--text-3)" /> {vente.motoModele}
+                      </div>
+                      {vente.motoMarque && (
+                        <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 2 }}>
+                          {vente.motoMarque}
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                </>
+              ) : (
+                <td style={{ padding: "12px 16px" }}>
+                  <div>
+                    <div style={{ fontWeight: 600, color: "var(--text-1)", display: "flex", alignItems: "center", gap: 6 }}>
+                      <User size={14} color="var(--text-3)" /> {vente.clientNom}
+                    </div>
+                    <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
+                      <Bike size={12} color="var(--text-3)" /> {vente.motoModele}
+                      {vente.motoMarque && <span style={{ color: "var(--text-3)", marginLeft: 4 }}>({vente.motoMarque})</span>}
+                    </div>
+                    <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1, display: "flex", alignItems: "center", gap: 6 }}>
+                      <Phone size={11} color="var(--text-3)" /> {vente.clientTel}
+                    </div>
+                  </div>
+                </td>
+              )}
               <td style={{ padding: "12px 16px" }}>
-                <div>
-                  <div style={{ fontWeight: 600, color: "var(--text-1)", display: "flex", alignItems: "center", gap: 6 }}>
-                    <User size={14} color="var(--text-3)" /> {vente.clientNom}
-                  </div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
-                    <Bike size={12} color="var(--text-3)" /> {vente.motoModele}
-                    {vente.motoMarque && <span style={{ color: "var(--text-3)", marginLeft: 4 }}>({vente.motoMarque})</span>}
-                  </div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1, display: "flex", alignItems: "center", gap: 6 }}>
-                    <Phone size={11} color="var(--text-3)" /> {vente.clientTel}
-                  </div>
-                </div>
-              </td>
-              <td style={{ padding: "12px 16px" }}>
-                <div style={{ fontSize: 12, color: "var(--text-1)" }}>
-                  <div>ID: {vente.id.slice(0, 8)}</div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)" }}><Calendar size={11} style={{ marginRight: 4 }} />{formatDate(vente.date)}</div>
-                  {vente.leasingId && <div style={{ fontSize: 10, color: "var(--brand)" }}>Leasing: {vente.leasingId.slice(0, 8)}</div>}
+                <div style={{ fontSize: 12, color: "var(--text-1)", display: "flex", alignItems: "center", gap: 4 }}>
+                  <Calendar size={13} color="var(--text-3)" />
+                  <span>{formatDate(vente.date)}</span>
                 </div>
               </td>
               <td style={{ padding: "12px 16px", textAlign: "right" }}>
@@ -66,7 +106,11 @@ export const VenteTable = ({ ventes, onView }: VenteTableProps) => {
               </td>
               <td style={{ padding: "12px 16px", textAlign: "center" }}><ModeAchatBadge mode={vente.modeAchat} /></td>
               <td style={{ padding: "12px 16px", textAlign: "center" }}><ModePaiementBadge mode={vente.modePaiement} /></td>
-              <td style={{ padding: "12px 16px", textAlign: "center" }}><div style={{ fontSize: 12, color: "var(--text-1)" }}>{vente.commercial.nom}</div></td>
+              {!isCommercial && (
+                <td style={{ padding: "12px 16px", textAlign: "center" }}>
+                  <div style={{ fontSize: 12, color: "var(--text-1)" }}>{vente.commercial.nom}</div>
+                </td>
+              )}
               <td style={{ padding: "12px 16px", textAlign: "center" }}><StatusBadge status={vente.statut} /></td>
               <td style={{ padding: "12px 16px", textAlign: "center" }}>
                 <div style={{ display: "flex", gap: 4, justifyContent: "center" }}>

@@ -6,7 +6,9 @@ export { DashboardPage } from './dashboard/DashboardPage';
 export { StatistiquesPage } from './statistiques/StatistiquePage';
 
 // Clients
-export { ClientsPage, ClientDetailPage, ClientCreatePage } from './clients/ClientPage';
+export { ClientsPage, ClientDetailPage } from './clients/ClientPage';
+// export { ClientsPage, ClientDetailPage } from './clients/ClientPage';
+export { ClientCreatePage } from './clients/ClientCreatePage';
 
 // Motos
 export { MotosPage, MotoDetailPage, MotoCreatePage } from './motos/MotoPage';

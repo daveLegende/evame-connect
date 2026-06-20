@@ -39,10 +39,14 @@ export default function App() {
         {/* Toutes les routes protégées sous un seul AppLayout */}
         <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
 
+          {/* ── Pilotage (Manager & Direction uniquement) ── */}
+          <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER, Role.DIRECTION]} />}>
+            <Route path={ROUTES.DASHBOARD}     element={<Pages.DashboardPage />} />
+            <Route path={ROUTES.STATISTIQUES}  element={<Pages.StatistiquesPage />} />
+            <Route path={ROUTES.REPORTING}     element={<Pages.ReportingPage />} />
+          </Route>
+
           {/* ── Accessibles à tous les rôles ── */}
-          <Route path={ROUTES.DASHBOARD}     element={<Pages.DashboardPage />} />
-          <Route path={ROUTES.STATISTIQUES}  element={<Pages.StatistiquesPage />} />
-          <Route path={ROUTES.REPORTING}     element={<Pages.ReportingPage />} />
           <Route path={ROUTES.PROFILE}       element={<Pages.ProfilePage />} />
           <Route path={ROUTES.SETTINGS}      element={<Pages.SettingsPage />} />
 
@@ -78,7 +82,7 @@ export default function App() {
             <Route path={ROUTES.LEASING}        element={<Pages.LeasingPage />} />
             <Route path={ROUTES.LEASING_DETAIL} element={<Pages.LeasingDetailPage />} />
           </Route>
-          <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER]} />}>
+          <Route element={<ProtectedRoute allowedRoles={[Role.MANAGER, Role.COMMERCIAL]} />}>
             <Route path={ROUTES.LEASING_CREATE} element={<Pages.LeasingCreatePage />} />
           </Route>
 
@@ -102,10 +106,9 @@ export default function App() {
           </Route>
         </Route>
 
-        {/* 404 & fallback - Rediriger intelligemment */}
-        <Route path={ROUTES.NOT_FOUND} element={<Pages.NotFoundPage />} />
+        {/* Route racine qui redirige intelligemment */}
         <Route 
-          path="*" 
+          path="/" 
           element={
             <Navigate 
               to={user ? getDefaultRouteForRole(user.role as Role) : ROUTES.LOGIN} 
@@ -113,6 +116,10 @@ export default function App() {
             />
           } 
         />
+
+        {/* 404 & fallback */}
+        <Route path={ROUTES.NOT_FOUND} element={<Pages.NotFoundPage />} />
+        <Route path="*" element={<Pages.NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

@@ -25,4 +25,10 @@ export class InterventionRepositoryImpl implements IInterventionRepository {
       (m) => m.motoImmatriculation?.toLowerCase().includes(q) || m.type.toLowerCase().includes(q) || m.technicien?.nom.toLowerCase().includes(q)
     );
   }
+  
+  async create(intervention: Intervention): Promise<Intervention> {
+    await new Promise((r) => setTimeout(r, 500));
+    MOCK_INTERVENTIONS.push(intervention);
+    return intervention;
+  }
 }

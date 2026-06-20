@@ -20,7 +20,7 @@ export const ReportGrid = ({ reports, onView }: ReportGridProps) => {
                 <div style={{ padding: 8, borderRadius: "var(--radius-sm)", background: `${getTypeColor(report.type)}15`, color: getTypeColor(report.type) }}>
                   {getTypeIcon(report.type)}
                 </div>
-                <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase" }}>{report.id}</span>
+
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 4, color: statusConfig.color, background: statusConfig.bg, padding: "2px 10px", borderRadius: 12 }}>
                 {statusConfig.icon}<span style={{ fontSize: 10, fontWeight: 500 }}>{statusConfig.label}</span>

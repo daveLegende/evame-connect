@@ -78,7 +78,13 @@ export function InterventionsPage() {
       />
 
       <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
-        <InterventionTable interventions={currentItems} onView={setSelectedIntervention} />
+        <InterventionTable
+          interventions={currentItems}
+          onView={setSelectedIntervention}
+          onAddComment={async () => {}}
+          onChangeStatus={async () => {}}
+          onDelete={async () => {}}
+        />
         {totalItems > 0 && (
           <Pagination
             currentPage={currentPage}

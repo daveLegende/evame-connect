@@ -18,7 +18,6 @@ export const ReportDetailModal = ({ report, onClose }: ReportDetailModalProps) =
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-              <span style={{ fontSize: 12, fontWeight: 500, color: "var(--text-3)" }}>{report.id}</span>
               <span style={{ fontSize: 11, color: getTypeColor(report.type), background: `${getTypeColor(report.type)}15`, padding: "2px 10px", borderRadius: 12 }}>{report.type}</span>
             </div>
             <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text-1)", margin: 0 }}>{report.title}</h2>

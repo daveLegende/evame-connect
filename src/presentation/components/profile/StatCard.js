@@ -1,0 +1,4 @@
+import { jsxs as _jsxs, jsx as _jsx } from "react/jsx-runtime";
+export const StatsCard = ({ icon, title, stats, columns = 2 }) => {
+    return (_jsxs("div", { style: { padding: 24, background: "var(--surface)", borderRadius: "var(--radius-md)", border: "1px solid var(--border)" }, children: [_jsxs("h3", { style: { fontSize: 14, fontWeight: 600, color: "var(--text-1)", margin: "0 0 16px", display: "flex", alignItems: "center", gap: 8 }, children: [icon, " ", title] }), _jsx("div", { style: { display: "grid", gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 12 }, children: stats.map((stat, index) => (_jsxs("div", { style: { padding: 12, background: "var(--surface-2)", borderRadius: "var(--radius-sm)", textAlign: "center" }, children: [_jsx("div", { style: { fontSize: 20, fontWeight: 700, color: stat.color || "var(--text-1)" }, children: stat.value }), _jsx("div", { style: { fontSize: 11, color: "var(--text-3)" }, children: stat.label })] }, index))) })] }));
+};

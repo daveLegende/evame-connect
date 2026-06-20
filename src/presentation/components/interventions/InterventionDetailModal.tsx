@@ -20,7 +20,7 @@ export const InterventionDetailModal = ({ intervention, onClose }: InterventionD
         <div style={{ marginBottom: 24 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
             <div>
-              <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text-1)", margin: 0 }}>Intervention #{intervention.id.slice(0, 8)}</h2>
+              <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text-1)", margin: 0 }}>Intervention SAV</h2>
               <p style={{ fontSize: 13, color: "var(--text-3)", margin: "4px 0 0" }}>{formatDateTime(intervention.date)}</p>
             </div>
             <div style={{ display: "flex", gap: 8 }}><TypeBadge type={intervention.type} /> <StatusBadge status={intervention.statut} /></div>
@@ -35,7 +35,7 @@ export const InterventionDetailModal = ({ intervention, onClose }: InterventionD
                 <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-1)", margin: 0 }}>{intervention.clientNom}</p>
                 <p style={{ fontSize: 12, color: "var(--text-3)", margin: 0 }}><Phone size={12} style={{ marginRight: 4 }} />{intervention.clientTel}</p>
               </div>
-              <div style={{ fontSize: 12, color: "var(--text-3)" }}>ID: {intervention.clientId}</div>
+
             </div>
           </div>
 

@@ -1,4 +1,4 @@
-.container {
+export const styles = `.container {
   margin-bottom: 24px;
 }
 
@@ -73,4 +73,4 @@
   margin-top: 6px;
   font-size: 0.8rem;
   color: #CC2B2B;
-}
+}`;

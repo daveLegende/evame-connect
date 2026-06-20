@@ -46,7 +46,7 @@ export const LeasingStats = ({ stats, formatPrice }: LeasingStatsProps) => {
             <item.icon size={18} />
           </div>
           <div>
-            <p style={{ fontSize: 18, fontWeight: 700, color: "var(--text-1)", margin: 0 }}>{item.value}</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)", margin: 0 }}>{item.value}</p>
             <p style={{ fontSize: 11, color: "var(--text-3)", margin: 0 }}>{item.label}</p>
           </div>
         </div>

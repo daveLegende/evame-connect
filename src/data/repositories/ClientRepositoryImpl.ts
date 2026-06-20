@@ -26,4 +26,10 @@ export class ClientRepositoryImpl implements IClientRepository {
       (c) => c.nom.toLowerCase().includes(q) || c.prenom.toLowerCase().includes(q)
     );
   }
+
+  async create(client: Client): Promise<Client> {
+    await new Promise((r) => setTimeout(r, 500));
+    MOCK_CLIENTS.push(client);
+    return client;
+  }
 }

@@ -15,16 +15,16 @@ export interface LeasingContrat {
   clientTel: string;
   motoId: string;
   motoModele: string;
-  venteId?: string;             // Référence à la vente associée
+  venteId?: string; 
   dateDebut: string;
-  dureeJours: number;           // 180 jours par défaut
-  dateFinPrevue?: string;       // Calculée
-  montantTotal: number;          // 360 000 FCFA pour 180 jours à 2000/jour
+  dureeJours: number;           
+  dateFinPrevue?: string;       
+  montantTotal: number;          
   montantJournalier: number;
   frequence: FrequencePaiement;
   montantPaye: number;
-  resteAPayer: number;          // Calculé
-  progression: number;          // Pourcentage calculé
+  resteAPayer: number;          
+  progression: number;          
   statut: StatutLeasing;
   dernierPaiement: string | null;
   prochainPaiement?: string;
@@ -41,16 +41,16 @@ export interface LeasingContratLite {
   clientTel: string;
   motoId: string;
   motoModele: string;
-  venteId?: string;             // Référence à la vente associée
+  venteId?: string;             
   dateDebut: string;
-  dureeJours: number;           // 180 jours par défaut
-  dateFinPrevue?: string;       // Calculée
-  montantTotal: number;          // 360 000 FCFA pour 180 jours à 2000/jour
+  dureeJours: number;           
+  dateFinPrevue?: string;       
+  montantTotal: number;          
   montantJournalier: number;
   frequence: FrequencePaiement;
   montantPaye: number;
-  resteAPayer: number;          // Calculé
-  progression: number;          // Pourcentage calculé
+  resteAPayer: number;          
+  progression: number;          
   statut: StatutLeasing;
   dernierPaiement: string | null;
   prochainPaiement?: string;

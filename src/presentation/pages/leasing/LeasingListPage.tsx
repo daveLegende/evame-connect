@@ -11,10 +11,13 @@ import { LeasingFilters } from "@/presentation/components/leasing/LeasingFilter"
 import { LeasingStats } from "@/presentation/components/leasing/LeasingStat";
 import { LeasingTable } from "@/presentation/components/leasing/LeasingTable";
 import { Pagination } from "@/presentation/components/Pagination";
+import { ROUTES } from "@/core/constants/routes";
+import { useNavigate } from "react-router-dom";
 
 export function LeasingPage() {
   const { contrats, isLoading, error, fetchContrats, fetchCommercialContrats } = useLeasingStore();
   const { user } = useAuthStore();
+  const navigate = useNavigate();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -49,7 +52,7 @@ export function LeasingPage() {
           <button onClick={fetchContrats} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "var(--text-2)", cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
             <RefreshCw size={16} className={isLoading ? "animate-spin" : ""} /> Actualiser
           </button>
-          <button style={{ background: "var(--brand)", color: "white", border: "none", borderRadius: 8, padding: "8px 20px", fontSize: 13, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
+          <button onClick={() => navigate(ROUTES.LEASING_CREATE)} style={{ background: "var(--brand)", color: "white", border: "none", borderRadius: 8, padding: "8px 20px", fontSize: 13, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
             <Plus size={18} /> Nouveau contrat
           </button>
         </div>

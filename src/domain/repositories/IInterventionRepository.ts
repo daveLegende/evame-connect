@@ -6,4 +6,5 @@ export interface IInterventionRepository {
   getTechnicienInterventions(id: string): Promise<Intervention[]>;
   getById(id: string): Promise<Intervention>;
   search(query: string): Promise<Intervention[]>;
+  create(interventionData: Partial<Intervention>): Promise<Intervention>;
 }

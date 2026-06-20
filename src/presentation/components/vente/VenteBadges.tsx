@@ -31,16 +31,31 @@ export const ModeAchatBadge = ({ mode }: { mode: ModeAchat }) => {
 };
 
 export const ModePaiementBadge = ({ mode }: { mode: ModePaiement }) => {
-  const config: Record<ModePaiement, { bg: string; color: string; label: string; icon: React.ReactNode }> = {
+  const config: Record<ModePaiement, { bg: string; color: string; label: string; icon: React.ReactNode; fontSize?: number }> = {
     especes: { bg: "var(--bg)", color: "var(--text-2)", label: "Espèces", icon: <Banknote size={12} /> },
     virement: { bg: "#D1FAE5", color: "#059669", label: "Virement", icon: <Building2 size={12} /> },
-    mobile_money: { bg: "#EDE9FE", color: "#7C3AED", label: "Mobile Money", icon: <Smartphone size={12} /> },
+    mobile_money: { bg: "#EDE9FE", color: "#3ab4edff", label: "Mobile Money", icon: <Smartphone size={10} />, fontSize: 8 }, // ← Texte plus petit
     cheque: { bg: "#FEF3C7", color: "#D97706", label: "Chèque", icon: <Receipt size={12} /> },
   };
   const style = config[mode] || config.especes;
+  const fontSize = style.fontSize || 10;
+  
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 10px", borderRadius: 12, fontSize: 10, fontWeight: 600, background: style.bg, color: style.color }}>
-      {style.icon}{style.label}
+    <span style={{ 
+      display: "inline-flex", 
+      alignItems: "center", 
+      gap: 3, 
+      padding: "2px 8px", 
+      borderRadius: 12, 
+      fontSize, 
+      fontWeight: 600, 
+      background: style.bg, 
+      color: style.color,
+      whiteSpace: "nowrap",
+      letterSpacing: mode === 'mobile_money' ? '0.3px' : 'normal',
+    }}>
+      {style.icon}
+      <span style={{ fontSize }}>{style.label}</span>
     </span>
   );
 };

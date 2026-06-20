@@ -31,7 +31,7 @@ export const ReportList = ({ reports, onView }: ReportListProps) => {
             onMouseEnter={(e) => e.currentTarget.style.background = "var(--surface-2)"}
             onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}
             onClick={() => onView(report)}>
-            <span style={{ fontSize: 12, color: "var(--text-3)", fontWeight: 500 }}>{report.id}</span>
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: getTypeColor(report.type), display: "inline-block", marginTop: 4 }} />
             <div>
               <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)", margin: 0 }}>{report.title}</p>
               <p style={{ fontSize: 11, color: "var(--text-3)", margin: "2px 0 0" }}>{report.description}</p>

@@ -58,7 +58,7 @@ export const ClientDetailModal = ({ client, onClose }: ClientDetailModalProps) =
           <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text-1)", margin: 0 }}>
             {client.nom} {client.prenom}
           </h2>
-          <p style={{ fontSize: 13, color: "var(--text-3)", margin: "4px 0 0" }}>ID: {client.id}</p>
+
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

@@ -1,0 +1,4 @@
+import { jsxs as _jsxs, jsx as _jsx } from "react/jsx-runtime";
+export const RoleInfoCard = ({ icon, title, data }) => {
+    return (_jsxs("div", { style: { padding: 24, background: "var(--surface)", borderRadius: "var(--radius-md)", border: "1px solid var(--border)" }, children: [_jsxs("h3", { style: { fontSize: 14, fontWeight: 600, color: "var(--text-1)", margin: "0 0 16px", display: "flex", alignItems: "center", gap: 8 }, children: [icon, " ", title] }), _jsx("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: data.map((item, index) => (_jsxs("div", { style: { display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: index < data.length - 1 ? "1px solid var(--border)" : "none" }, children: [_jsx("span", { style: { fontSize: 12, color: "var(--text-3)" }, children: item.label }), _jsx("span", { style: { fontSize: 13, fontWeight: 500, color: "var(--text-1)" }, children: item.value })] }, index))) })] }));
+};

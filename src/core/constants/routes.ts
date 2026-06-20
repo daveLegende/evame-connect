@@ -14,7 +14,7 @@ export const ROUTES = {
   // Commercial
   CLIENTS: '/clients',
   CLIENT_DETAIL: '/clients/:id',
-  CLIENT_CREATE: '/clients/CREATE',
+  CLIENT_CREATE: '/clients/create',
   CLIENT_EDIT: '/clients/:id/modifier',
   
   MOTOS: '/motos',

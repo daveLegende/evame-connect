@@ -1,7 +1,42 @@
 // src/presentation/pages/leasing/components/LeasingTable.tsx
 import { LeasingContrat } from "@/domain/models/LeasingContrat";
-import { StatusBadge, FrequencyBadge, ProgressBar, formatPrice, formatDate, getDaysRemaining } from "@/core/helpers/helpers";
+import { StatusBadge, FrequencyBadge, formatPrice, formatDate, getDaysRemaining } from "@/core/helpers/helpers";
 import { Eye, Edit, Receipt } from "lucide-react";
+
+// Composant ProgressBar avec pourcentage affiché
+const ProgressBar = ({ value, max }: { value: number; max: number }) => {
+  const percentage = Math.min((value / max) * 100, 100);
+  const color = percentage >= 80 ? "var(--success)" : percentage >= 50 ? "var(--warning)" : "var(--brand)";
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, width: "100%" }}>
+      <div style={{ 
+        width: "100%", 
+        height: 6, 
+        borderRadius: 3, 
+        background: "var(--bg)", 
+        overflow: "hidden",
+        position: "relative",
+      }}>
+        <div style={{
+          width: `${percentage}%`,
+          height: "100%",
+          background: color,
+          borderRadius: 3,
+          transition: "width 0.3s ease",
+        }} />
+      </div>
+      <span style={{ 
+        fontSize: 11, 
+        fontWeight: 600, 
+        color: color,
+        fontVariantNumeric: "tabular-nums",
+      }}>
+        {Math.round(percentage)}%
+      </span>
+    </div>
+  );
+};
 
 interface LeasingTableProps {
   contrats: LeasingContrat[];
@@ -26,7 +61,7 @@ export const LeasingTable = ({ contrats, onView }: LeasingTableProps) => {
             <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase", minWidth: 140 }}>Client / Moto</th>
             <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Période</th>
             <th style={{ padding: "12px 16px", textAlign: "right", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Montant</th>
-            <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Progression</th>
+            <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase", minWidth: 100 }}>Progression</th>
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Fréquence</th>
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Statut</th>
             <th style={{ padding: "12px 16px", textAlign: "center", fontWeight: 600, color: "var(--text-3)", fontSize: 11, textTransform: "uppercase" }}>Actions</th>
